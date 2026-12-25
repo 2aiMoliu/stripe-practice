@@ -1,0 +1,13 @@
+@import "@earendil-works/elanor-fonts/niphra-serif.css";
+@import "@earendil-works/elanor-fonts/niphra-mono.css";
+@import "@earendil-works/design-tokens/elanor.css";
+@import "@earendil-works/elanor-react/elanor.min.css";
+
+/* Base UI portals render at the end of body. */
+body {
+  position: relative;
+}
+
+.appRoot {
+  isolation: isolate;
+}
