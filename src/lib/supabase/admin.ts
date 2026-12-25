@@ -51,6 +51,13 @@ export async function upsertPriceRecord(price: Stripe.Price) {
   const productId =
     typeof price.product === "string" ? price.product : price.product.id;
 
+  // Stripe does not guarantee event order; a price can arrive before its
+  // product. Create a placeholder row without overwriting existing details.
+  const { error: productError } = await supabase
+    .from("products")
+    .upsert({ id: productId, active: false }, { onConflict: "id", ignoreDuplicates: true });
+  if (productError) throw productError;
+
   const { error } = await supabase.from("prices").upsert(
     {
       id: price.id,
