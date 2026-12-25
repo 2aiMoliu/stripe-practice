@@ -1,4 +1,4 @@
-import type Stripe from "stripe";
+import Stripe from "stripe";
 import {
   deletePriceRecord,
   deleteProductRecord,
@@ -6,7 +6,6 @@ import {
   upsertPriceRecord,
   upsertProductRecord,
 } from "@/lib/supabase/admin";
-import { getStripe } from "@/lib/stripe/config";
 
 const relevantEvents = new Set([
   "product.created",
@@ -33,7 +32,9 @@ export async function POST(request: Request) {
   let event: Stripe.Event;
   try {
     // The signature covers the exact bytes Stripe sent, so pass raw text.
-    event = getStripe().webhooks.constructEvent(body, signature, webhookSecret);
+    // Static verification needs no API key, so catalog events sync even before
+    // STRIPE_SECRET_KEY is configured.
+    event = Stripe.webhooks.constructEvent(body, signature, webhookSecret);
   } catch (error) {
     const message = error instanceof Error ? error.message : "Unknown error";
     console.error(`Webhook signature verification failed: ${message}`);
