@@ -1,0 +1,4 @@
+[tools]
+stripe = "latest"
+supabase = "latest"
+vercel = "latest"

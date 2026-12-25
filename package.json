@@ -1,0 +1,45 @@
+{
+  "name": "stripe-practice",
+  "version": "0.1.0",
+  "private": true,
+  "scripts": {
+    "dev": "next dev",
+    "build": "next build",
+    "start": "next start",
+    "typecheck": "bun check",
+    "supabase:start": "supabase start",
+    "supabase:stop": "supabase stop",
+    "supabase:status": "supabase status",
+    "supabase:db:reset": "supabase db reset",
+    "stripe:login": "stripe login",
+    "stripe:listen": "stripe listen --forward-to http://127.0.0.1:3000/api/webhooks",
+    "stripe:fixtures": "stripe fixtures supabase/stripe-fixtures.json"
+  },
+  "dependencies": {
+    "@earendil-works/design-tokens": "0.2.3",
+    "@earendil-works/elanor-fonts": "0.3.0",
+    "@earendil-works/elanor-react": "0.3.2",
+    "@supabase/ssr": "^0.12.7",
+    "@supabase/supabase-js": "^2.121.0",
+    "next": "16.5.3",
+    "react": "19.3.1",
+    "react-dom": "19.3.1",
+    "stripe": "^23.4.0"
+  },
+  "devDependencies": {
+    "@types/node": "^20",
+    "@types/react": "^19",
+    "@types/react-dom": "^19",
+    "supabase": "^3.8.0",
+    "typescript": "^5"
+  },
+  "packageManager": "bun@1.5.0",
+  "ignoreScripts": [
+    "sharp",
+    "unrs-resolver"
+  ],
+  "trustedDependencies": [
+    "sharp",
+    "unrs-resolver"
+  ]
+}
