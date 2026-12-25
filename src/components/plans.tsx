@@ -42,10 +42,14 @@ async function loadPlans(): Promise<PlanRow[] | null> {
 
 function formatPrice(amount: number | null, currency: string | null): string {
   if (amount === null) return "Custom";
-  return new Intl.NumberFormat("en-US", {
+  const code = currency ?? "JPY";
+  const formatter = new Intl.NumberFormat("en-US", {
     style: "currency",
-    currency: currency ?? "USD",
-  }).format(amount / 100);
+    currency: code,
+  });
+  // Stripe amounts are in the currency's smallest unit; JPY has no decimals.
+  const fractionDigits = formatter.resolvedOptions().maximumFractionDigits ?? 2;
+  return formatter.format(amount / 10 ** fractionDigits);
 }
 
 export async function Plans() {

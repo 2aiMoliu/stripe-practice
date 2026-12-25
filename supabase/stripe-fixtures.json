@@ -17,9 +17,10 @@
       "params": {
         "product": "${product_starter:id}",
         "unit_amount": 900,
-        "currency": "usd",
+        "currency": "jpy",
         "recurring": { "interval": "month" },
-        "lookup_key": "starter_monthly"
+        "lookup_key": "starter_monthly",
+        "transfer_lookup_key": true
       }
     },
     {
@@ -38,9 +39,10 @@
       "params": {
         "product": "${product_pro:id}",
         "unit_amount": 2900,
-        "currency": "usd",
+        "currency": "jpy",
         "recurring": { "interval": "month" },
-        "lookup_key": "pro_monthly"
+        "lookup_key": "pro_monthly",
+        "transfer_lookup_key": true
       }
     }
   ]
