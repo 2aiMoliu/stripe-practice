@@ -19,6 +19,7 @@ type ProductSummary = {
 
 type PlanRow = {
   id: string;
+  active: boolean | null;
   unit_amount: number | null;
   currency: string | null;
   interval: string | null;
@@ -30,7 +31,7 @@ async function loadPlans(): Promise<PlanRow[] | null> {
   try {
     const supabase = createAdminClient();
     const { data, error } = await supabase.from("prices").select(
-      "id, unit_amount, currency, interval, interval_count, product:products(name, description, active)",
+      "id, active, unit_amount, currency, interval, interval_count, product:products(name, description, active)",
     );
     if (error) throw error;
     return (data ?? []) as PlanRow[];
@@ -66,8 +67,15 @@ export async function Plans({ lang, t }: { lang: Lang; t: Dict }) {
   const rows = await loadPlans();
   if (rows === null) return <Text>{t.plansUnavailable}</Text>;
 
+  // Late Stripe event replays can flip catalog rows back to active, so
+  // filter on the price itself and not just its product.
   const plans = rows.filter(
-    (row) => row.interval && row.product && !Array.isArray(row.product) && row.product.active,
+    (row) =>
+      row.active &&
+      row.interval &&
+      row.product &&
+      !Array.isArray(row.product) &&
+      row.product.active,
   );
 
   if (plans.length === 0) {
