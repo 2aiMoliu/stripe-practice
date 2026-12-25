@@ -1,16 +1,19 @@
 import { Card, Text } from "@/components/elanor-client";
+import type { Dict } from "@/lib/i18n";
 
 export async function CheckoutBanner({
   searchParams,
+  t,
 }: {
   searchParams: Promise<{ checkout?: string }>;
+  t: Dict;
 }) {
   const { checkout } = await searchParams;
 
   if (checkout === "success") {
     return (
       <Card>
-        <Text>Payment received. The subscription appears here once Stripe confirms it.</Text>
+        <Text>{t.checkoutSuccess}</Text>
       </Card>
     );
   }
@@ -18,7 +21,7 @@ export async function CheckoutBanner({
   if (checkout === "cancelled") {
     return (
       <Card>
-        <Text>Checkout cancelled.</Text>
+        <Text>{t.checkoutCancelled}</Text>
       </Card>
     );
   }

@@ -3,8 +3,15 @@
 import { useState } from "react";
 import { openBillingPortal, startCheckout } from "@/app/actions";
 import { Button, Stack, Text } from "@/components/elanor-client";
+import type { Dict } from "@/lib/i18n";
 
-export function CheckoutButton({ priceId }: { priceId: string }) {
+export function CheckoutButton({
+  priceId,
+  t,
+}: {
+  priceId: string;
+  t: Dict;
+}) {
   const [pending, setPending] = useState(false);
   const [error, setError] = useState<string | null>(null);
 
@@ -16,21 +23,21 @@ export function CheckoutButton({ priceId }: { priceId: string }) {
       window.location.assign(result.url);
       return;
     }
-    setError(result.error ?? "Unable to start checkout.");
+    setError(result.error ?? t.checkoutStartFailed);
     setPending(false);
   }
 
   return (
     <Stack gap="small" align="stretch">
       <Button pending={pending} onClick={onClick}>
-        Subscribe
+        {t.planSubscribe}
       </Button>
       {error && <Text>{error}</Text>}
     </Stack>
   );
 }
 
-export function PortalButton() {
+export function PortalButton({ t }: { t: Dict }) {
   const [pending, setPending] = useState(false);
   const [error, setError] = useState<string | null>(null);
 
@@ -42,14 +49,14 @@ export function PortalButton() {
       window.location.assign(result.url);
       return;
     }
-    setError(result.error ?? "Unable to open the billing portal.");
+    setError(result.error ?? t.portalOpenFailed);
     setPending(false);
   }
 
   return (
     <Stack gap="small">
       <Button hierarchy="secondary" pending={pending} onClick={onClick}>
-        Manage billing
+        {t.manageBilling}
       </Button>
       {error && <Text>{error}</Text>}
     </Stack>

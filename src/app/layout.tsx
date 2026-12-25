@@ -15,6 +15,9 @@ import {
   TopNavigationRoot,
 } from "@/components/elanor-client";
 import { AuthNav } from "@/components/auth-nav";
+import { LangToggle } from "@/components/lang-toggle";
+import { dictionaries } from "@/lib/i18n";
+import { getLang } from "@/lib/i18n-server";
 import "./globals.css";
 
 export const metadata: Metadata = {
@@ -22,9 +25,12 @@ export const metadata: Metadata = {
   description: "Subscriptions with Next.js, Supabase Auth, and Stripe Billing",
 };
 
-export default function RootLayout({ children }: LayoutProps<"/">) {
+export default async function RootLayout({ children }: LayoutProps<"/">) {
+  const lang = await getLang();
+  const t = dictionaries[lang];
+
   return (
-    <html lang="en">
+    <html lang={lang}>
       <body>
         <LayoutRoot>
           <LayoutHeader
@@ -48,10 +54,11 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
                   gap: "var(--semantic-dimension-space-gap-medium)",
                 }}
               >
-                <TopNavigationLink href="/pricing">Pricing</TopNavigationLink>
+                <TopNavigationLink href="/pricing">{t.navPricing}</TopNavigationLink>
               </nav>
             </TopNavigationNavigation>
             <TopNavigationActions>
+              <LangToggle lang={lang} t={t} />
               <Suspense fallback={null}>
                 <AuthNav />
               </Suspense>

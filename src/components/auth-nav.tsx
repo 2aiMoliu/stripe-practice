@@ -6,10 +6,15 @@ import {
   TopNavigationLink,
 } from "@/components/elanor-client";
 import { isSupabaseConfigured } from "@/lib/env";
+import { dictionaries } from "@/lib/i18n";
+import { getLang } from "@/lib/i18n-server";
 import { createClient } from "@/lib/supabase/server";
 
 export async function AuthNav() {
   if (!isSupabaseConfigured()) return null;
+
+  const lang = await getLang();
+  const t = dictionaries[lang];
 
   const supabase = await createClient();
   const {
@@ -19,18 +24,18 @@ export async function AuthNav() {
   if (!user) {
     return (
       <>
-        <Link href="/login">Sign in</Link>
-        <ButtonLink href="/signup">Get started</ButtonLink>
+        <Link href="/login">{t.navSignIn}</Link>
+        <ButtonLink href="/signup">{t.navGetStarted}</ButtonLink>
       </>
     );
   }
 
   return (
     <>
-      <TopNavigationLink href="/dashboard">Dashboard</TopNavigationLink>
+      <TopNavigationLink href="/dashboard">{t.navDashboard}</TopNavigationLink>
       <form action={signOut}>
         <Button type="submit" hierarchy="tertiary">
-          Sign out
+          {t.navSignOut}
         </Button>
       </form>
     </>

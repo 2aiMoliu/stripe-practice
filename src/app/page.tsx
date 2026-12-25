@@ -1,4 +1,3 @@
-import { Suspense } from "react";
 import {
   ButtonLink,
   Heading,
@@ -6,27 +5,27 @@ import {
   Stack,
   Text,
 } from "@/components/elanor-client";
-import { SetupNotice } from "@/components/setup-notice";
+import { dictionaries } from "@/lib/i18n";
+import { getLang } from "@/lib/i18n-server";
 
-export default function HomePage() {
+export const instant = false;
+
+export default async function HomePage() {
+  const lang = await getLang();
+  const t = dictionaries[lang];
+
   return (
     <Page>
       <Heading level={1} variant="marketing" size={1}>
-        Create an account, choose a plan, manage your subscription
+        {t.homeHeading}
       </Heading>
-      <Text>
-        Sign in to view your subscription, or start with a plan on the pricing
-        page.
-      </Text>
+      <Text>{t.homeText}</Text>
       <Stack direction="row" gap="small" wrap="wrap">
-        <ButtonLink href="/signup">Create account</ButtonLink>
+        <ButtonLink href="/signup">{t.homeCreateAccount}</ButtonLink>
         <ButtonLink href="/pricing" hierarchy="secondary">
-          View plans
+          {t.homeViewPlans}
         </ButtonLink>
       </Stack>
-      <Suspense fallback={null}>
-        <SetupNotice />
-      </Suspense>
     </Page>
   );
 }

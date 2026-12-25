@@ -7,24 +7,27 @@ import {
   PageHeaderTitle,
 } from "@/components/elanor-client";
 import { Plans } from "@/components/plans";
-import { SetupNotice } from "@/components/setup-notice";
+import { dictionaries } from "@/lib/i18n";
+import { getLang } from "@/lib/i18n-server";
+
+export const instant = false;
 
 export const metadata = { title: "Pricing" };
 
-export default function PricingPage() {
+export default async function PricingPage() {
+  const lang = await getLang();
+  const t = dictionaries[lang];
+
   return (
     <Page>
       <PageHeaderRoot>
         <PageHeaderRow>
-          <PageHeaderTitle level={1}>Pricing</PageHeaderTitle>
+          <PageHeaderTitle level={1}>{t.pricingTitle}</PageHeaderTitle>
         </PageHeaderRow>
-        <PageHeaderDescription>Choose a subscription plan.</PageHeaderDescription>
+        <PageHeaderDescription>{t.pricingDescription}</PageHeaderDescription>
       </PageHeaderRoot>
       <Suspense fallback={null}>
-        <Plans />
-      </Suspense>
-      <Suspense fallback={null}>
-        <SetupNotice />
+        <Plans lang={lang} t={t} />
       </Suspense>
     </Page>
   );

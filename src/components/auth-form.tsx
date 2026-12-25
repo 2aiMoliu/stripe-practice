@@ -9,15 +9,18 @@ import {
   Stack,
   Text,
 } from "@/components/elanor-client";
+import type { Dict } from "@/lib/i18n";
 
 type AuthAction = (state: AuthState, formData: FormData) => Promise<AuthState>;
 
 export function AuthForm({
   mode,
   action,
+  t,
 }: {
   mode: "signin" | "signup";
   action: AuthAction;
+  t: Dict;
 }) {
   const [state, formAction, pending] = useActionState(action, { error: null });
   const isSignUp = mode === "signup";
@@ -25,7 +28,7 @@ export function AuthForm({
   return (
     <form action={formAction}>
       <Stack gap="medium" align="stretch">
-        <ControlAndLabel label="Email">
+        <ControlAndLabel label={t.emailLabel}>
           <Input
             name="email"
             type="email"
@@ -34,7 +37,7 @@ export function AuthForm({
             placeholder="name@example.com"
           />
         </ControlAndLabel>
-        <ControlAndLabel label="Password">
+        <ControlAndLabel label={t.passwordLabel}>
           <Input
             name="password"
             type="password"
@@ -46,7 +49,7 @@ export function AuthForm({
         {state.error && <Text>{state.error}</Text>}
         {state.message && <Text>{state.message}</Text>}
         <Button type="submit" pending={pending}>
-          {isSignUp ? "Create account" : "Sign in"}
+          {isSignUp ? t.signUpSubmit : t.signInSubmit}
         </Button>
       </Stack>
     </form>

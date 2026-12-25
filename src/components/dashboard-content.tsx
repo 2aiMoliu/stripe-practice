@@ -1,5 +1,4 @@
 import { redirect } from "next/navigation";
-import { PortalButton } from "@/components/billing-buttons";
 import {
   Card,
   Heading,
@@ -7,15 +6,20 @@ import {
   Stack,
   Text,
 } from "@/components/elanor-client";
-import { isSupabaseConfigured } from "@/lib/env";
+import { PortalButton } from "@/components/billing-buttons";
+import { dictionaries } from "@/lib/i18n";
+import { langTag, type Dict, type Lang } from "@/lib/i18n";
 import { createClient } from "@/lib/supabase/server";
 
-export async function DashboardContent() {
-  if (!isSupabaseConfigured()) {
-    return <Text>Configure Supabase Auth to view your account.</Text>;
-  }
-
+export async function DashboardContent({
+  lang,
+  t,
+}: {
+  lang: Lang;
+  t: Dict;
+}) {
   const supabase = await createClient();
+
   const {
     data: { user },
   } = await supabase.auth.getUser();
@@ -40,33 +44,47 @@ export async function DashboardContent() {
     ? price?.product[0]
     : price?.product;
 
+  const rawStatus = subscription?.status;
+  const knownStatus = rawStatus as keyof typeof t.statuses;
+  const statusText =
+    rawStatus && knownStatus in t.statuses
+      ? t.statuses[knownStatus]
+      : rawStatus?.replace("_", " ");
+
   return (
     <Stack gap="large" align="stretch">
       <Card>
         <Stack gap="xSmall">
-          <Text>Signed in as</Text>
+          <Text>{t.signedInAs}</Text>
           <Text>{user.email}</Text>
         </Stack>
       </Card>
       <Card>
         <Stack gap="small" align="stretch">
-          <Heading level={2}>Subscription</Heading>
+          <Heading level={2}>{t.subscriptionHeading}</Heading>
           {subscription ? (
             <>
-              <Text>Plan: {product?.name ?? subscription.status}</Text>
-              <Text>Status: {subscription.status.replace("_", " ")}</Text>
               <Text>
-                Current period ends:{" "}
-                {new Date(subscription.current_period_end).toLocaleDateString()}
+                {t.planLabel}: {product?.name ?? subscription.status}
+              </Text>
+              <Text>
+                {t.statusLabel}: {statusText}
+              </Text>
+              <Text>
+                {t.currentPeriodEnds}:{" "}
+                {new Date(subscription.current_period_end).toLocaleDateString(
+                  langTag(lang),
+                )}
               </Text>
               {subscription.cancel_at_period_end && (
-                <Text>Cancels at the end of the current period.</Text>
+                <Text>{t.cancelsAtPeriodEnd}</Text>
               )}
-              <PortalButton />
+              <PortalButton t={t} />
             </>
           ) : (
             <Text>
-              No active subscription. <Link href="/pricing">View plans</Link>
+              {t.noActiveSubscription}{" "}
+              <Link href="/pricing">{t.viewPlans}</Link>
             </Text>
           )}
         </Stack>
