@@ -1,0 +1,47 @@
+{
+  "_meta": { "template_version": 0 },
+  "fixtures": [
+    {
+      "name": "product_starter",
+      "path": "/v1/products",
+      "method": "post",
+      "params": {
+        "name": "Starter",
+        "description": "For individuals getting started"
+      }
+    },
+    {
+      "name": "price_starter_monthly",
+      "path": "/v1/prices",
+      "method": "post",
+      "params": {
+        "product": "${product_starter:id}",
+        "unit_amount": 900,
+        "currency": "usd",
+        "recurring": { "interval": "month" },
+        "lookup_key": "starter_monthly"
+      }
+    },
+    {
+      "name": "product_pro",
+      "path": "/v1/products",
+      "method": "post",
+      "params": {
+        "name": "Pro",
+        "description": "For growing teams"
+      }
+    },
+    {
+      "name": "price_pro_monthly",
+      "path": "/v1/prices",
+      "method": "post",
+      "params": {
+        "product": "${product_pro:id}",
+        "unit_amount": 2900,
+        "currency": "usd",
+        "recurring": { "interval": "month" },
+        "lookup_key": "pro_monthly"
+      }
+    }
+  ]
+}
